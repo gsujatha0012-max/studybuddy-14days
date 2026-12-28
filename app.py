@@ -2,8 +2,7 @@
 import streamlit as st
 from langchain_core.messages import HumanMessage
 from studybuddy.chat import chat
-from studybuddy.chains import study_chain, make_flashcards
-
+from studybuddy.chains import study_chain, make_flashcards, summarise_chain
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
 
 st.title("📚 StudyBuddy")
@@ -42,7 +41,12 @@ if st.sidebar.button("Flashcards"):
                 st.write(card.answer)
     else:
         st.sidebar.warning("Please enter a topic.")
+if st.sidebar.button("Summarise my notes"):
+    with st.spinner("Summarising your notes..."):
+        result = summarise_chain.invoke({"folder": "data"})
 
+    st.subheader("📚 Notes Summary")
+    st.write(result)
 # Display chat history
 for message in st.session_state.history:
     if message.type == "human":
