@@ -1,11 +1,10 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from studybuddy.llm import get_llm
-from studybuddy.schemas import FlashcardSet, QuizSet
 
 llm = get_llm()
 
-# Day 4: Explain Chain
+# Step 1: Explain Chain
 explain_prompt = ChatPromptTemplate.from_messages([
     ("system", "You explain topics to a {level} learner in under 120 words."),
     ("human", "Explain {topic}.")
@@ -13,7 +12,8 @@ explain_prompt = ChatPromptTemplate.from_messages([
 
 explain_chain = explain_prompt | llm | StrOutputParser()
 
-# Day 4: Study Chain
+
+# Step 2: Study Chain
 points_prompt = ChatPromptTemplate.from_template(
     "Turn this explanation into 3 short revision bullet points:\n\n{text}"
 )
@@ -25,17 +25,18 @@ study_chain = (
     | llm
     | StrOutputParser()
 )
+from studybuddy.schemas import FlashcardSet, QuizSet
 
-# Day 5: Flashcard Generator
 def make_flashcards(topic):
     card_maker = llm.with_structured_output(FlashcardSet)
 
     result = card_maker.invoke(
         f"Create exactly 5 beginner-friendly flashcards about {topic}."
     )
+
     return result
 
-# Day 5: Quiz Generator
+
 def make_quiz(topic):
     quiz_maker = llm.with_structured_output(QuizSet)
 
@@ -46,4 +47,23 @@ def make_quiz(topic):
         correct_index must be between 0 and 3.
         """
     )
+
     return result.questions
+from langchain_core.runnables import RunnableLambda
+from studybuddy.loaders import load_all
+
+def load_notes(inputs):
+    docs = load_all(inputs["folder"])
+    text = "\n\n".join(doc.page_content for doc in docs)
+    return {"text": text}
+
+summarise_prompt = ChatPromptTemplate.from_template(
+    "Summarise these study notes for a beginner in 5 bullet points:\n\n{text}"
+)
+
+summarise_chain = (
+    RunnableLambda(load_notes)
+    | summarise_prompt
+    | llm
+    | StrOutputParser()
+)
