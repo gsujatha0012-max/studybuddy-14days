@@ -1,0 +1,11 @@
+Artificial Intelligence and Machine Learning
+
+Artificial Intelligence (AI) is a technology that enables computers to perform tasks that normally require human intelligence.
+
+Machine Learning (ML) is a subset of AI. It allows computers to learn patterns from data and make predictions.
+
+Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers.
+
+Generative AI can create new content such as text, images, audio and code.
+
+Large Language Models are used in chatbots, summarization, question answering and content generation.

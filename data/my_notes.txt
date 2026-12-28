@@ -1,0 +1,11 @@
+Large Language Models (LLMs)
+
+Large Language Models are AI models trained on large amounts of text data.
+
+They understand and generate human-like text. They can answer questions, summarize documents, translate languages, and help with coding.
+
+Examples of LLMs include GPT, Gemini, and Llama.
+
+LLMs are used in chatbots, education, content creation, and customer support.
+
+An LLM predicts the next token based on the context provided to it.
