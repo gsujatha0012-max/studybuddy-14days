@@ -1,0 +1,163 @@
+{
+  "name": "StudyBuddy AI Agent - Day 13",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "85906891-5076-49b2-ba59-03247c4ba40a",
+      "name": "When chat message received",
+      "webhookId": "309a0484-b591-4c69-9457-0ba7b0afa732"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly AI study assistant for beginners.\n\nRules:\n1. Use the Wikipedia tool whenever you need background facts or dates.\n2. Always use the Calculator tool for arithmetic instead of guessing.\n3. Keep explanations clear, beginner-friendly and under 150 words.\n4. End every explanation with one short check-your-understanding question."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "4d8abcab-9eaf-40b8-bc9c-0efd36ad3f44",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "openai/gpt-oss-20b",
+          "mode": "id"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        176
+      ],
+      "id": "5f37ff4f-c632-412d-914e-f2a76a939786",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ghbJK9bzcpMbFlmI",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        336,
+        304
+      ],
+      "id": "fa443580-b877-41bf-8036-8689e1aff396",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        432,
+        208
+      ],
+      "id": "43be7f48-5122-4307-853e-b121d619cc91",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        480,
+        112
+      ],
+      "id": "1897330d-be88-42b0-90a4-ab653c41fd35",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cc6bdafe-1f70-489c-a52c-07c6742b05d0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0cdbd695ee2cee88112ca36b872d09049e69cca1571d0a1403342f02506ed8ad"
+  },
+  "nodeGroups": [],
+  "id": "n0ugq9tduh9VuQ5b",
+  "tags": []
+}
